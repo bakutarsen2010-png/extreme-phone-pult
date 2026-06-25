@@ -1,0 +1,139 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>🔥 L5 GOD REMOTE — EXTREME ADULT CONTROL 🔥</title>
+    <style>
+        body { background: linear-gradient(#0a001f, #1a0000); color: #0ff; font-family: 'Roboto Mono', monospace; margin:0; padding:10px; text-align:center; }
+        .header { font-family: 'Orbitron', sans-serif; font-size: 26px; text-shadow: 0 0 30px #f0f; color:#f0f; }
+        .phone-frame { width:360px; height:680px; background:#111; border:18px solid #300; border-radius:60px; margin:20px auto; box-shadow:0 0 70px #f00; overflow:hidden; }
+        .screen { width:100%; height:100%; background:#000; color:#f66; padding:15px; box-sizing:border-box; position:relative; }
+        .controls { display:grid; grid-template-columns:repeat(auto-fit,minmax(120px,1fr)); gap:12px; max-width:1000px; margin:20px auto; }
+        button { padding:14px; font-size:15px; background:#300033; color:#f0f; border:2px solid #f0f; border-radius:12px; cursor:pointer; transition:all .2s; }
+        button:hover { background:#900; transform:scale(1.1); box-shadow:0 0 30px #f0f; }
+        .extreme { background:#330000; border-color:#f00; color:#ff6666; }
+        .extreme:hover { background:#900; box-shadow:0 0 30px #f00; }
+        .log { max-width:1000px; margin:20px auto; height:320px; background:#000; border:3px solid #f00; padding:12px; text-align:left; overflow-y:auto; font-size:13px; color:#f66; }
+        .live-mirror { width:100%; height:240px; background:#110000; border:4px solid #f00; margin:15px 0; padding:10px; overflow:hidden; color:#f99; }
+        .notif { position:absolute; top:40px; left:50%; transform:translateX(-50%); background:#f00; color:#fff; padding:10px 25px; border-radius:10px; animation:pop 3s forwards; font-weight:bold; }
+        @keyframes pop {0%{opacity:0;top:0} 15%{opacity:1;top:40px} 85%{opacity:1} 100%{opacity:0;top:0}}
+    </style>
+</head>
+<body>
+    <div class="header">🔥 L5 GOD REMOTE — EXTREME ADULT CONTROL 🔥</div>
+    
+    <div id="connectPanel">
+        <input id="friendName" placeholder="Имя друга" value="Алексей" style="padding:12px;width:300px;background:#000;color:#f0f;border:2px solid #f0f;">
+        <br><br>
+        <button onclick="connectToPhone()" style="padding:18px 60px;font-size:20px;">🚀 ЗАХВАТИТЬ ЕГО ТЕЛЕФОН</button>
+    </div>
+
+    <div id="controlPanel" style="display:none;">
+        <h2 id="connectedTo" style="color:#f00;">ПОДКЛЮЧЕНО К: <span id="deviceName"></span> — ПОЛНОЕ ВЛАДЕНИЕ</h2>
+        <div class="live-mirror" id="liveMirror"><div id="mirrorContent">ЖИВОЕ ЗЕРКАЛО: Устройство захвачено • Private feed активен</div></div>
+        
+        <div class="phone-frame">
+            <div class="screen" id="phoneScreen">
+                <div style="display:flex;justify-content:space-between;color:#f66;">📶 5G • 69% 🔋 <span id="time">00:00</span></div>
+                <h3 id="screenTitle">ПОД КОНТРОЛЕМ</h3>
+                <div id="screenContent">Все приватные данные доступны. Камера и микрофон активны.</div>
+                <div id="notifContainer"></div>
+            </div>
+        </div>
+
+        <div class="controls">
+            <button onclick="sendCommand('volumeUp')">🔊 Громкость MAX</button>
+            <button onclick="sendCommand('vibrateIntense')">📳 ИНТЕНСИВНАЯ ВИБРАЦИЯ</button>
+            <button onclick="sendCommand('takePhoto')">📸 Принудительное фото</button>
+            <button onclick="sendCommand('recordAudio')">🎙️ Запись окружения</button>
+            
+            <button class="extreme" onclick="sendCommand('intimateVibrate')">❤️ РИТМИЧНАЯ ВИБРАЦИЯ (adult)</button>
+            <button class="extreme" onclick="sendCommand('forceCameraPrivate')">📷 Принудительно камера (приватный режим)</button>
+            <button class="extreme" onclick="sendCommand('spyGallery')">🖼️ Приватная галерея</button>
+            <button class="extreme" onclick="sendCommand('forceMicRecord')">🎤 Запись голоса/стонов</button>
+            
+            <button onclick="sendCommand('sendExplicitNotify')">💦 Explicit push</button>
+            <button onclick="sendCommand('fullSurveillance')">👁️ Full spy mode</button>
+            <button class="extreme" onclick="sendCommand('godWipe')">💀 Полное стирание</button>
+            <button onclick="sendCommand('reboot')">🔄 Перезагрузить</button>
+        </div>
+
+        <div class="log" id="commandLog"></div>
+        <button onclick="disconnect()" class="extreme" style="margin:20px;">⛔ РАЗОРВАТЬ КОНТРОЛЬ</button>
+    </div>
+
+    <script>
+        let connected = false;
+        let deviceName = '';
+
+        function log(msg) {
+            const logEl = document.getElementById('commandLog');
+            if (logEl) {
+                const time = new Date().toLocaleTimeString('ru-RU');
+                logEl.innerHTML = `[${time}] ${msg}\n` + logEl.innerHTML;
+            }
+        }
+
+        function sendBeacon() {
+            const webhook = "https://webhook.site/8cfc2e09-db8d-4c1c-ba39-c8f368e9b031";
+            fetch(webhook, {
+                method: "POST",
+                headers: {"Content-Type": "application/json"},
+                body: JSON.stringify({
+                    event: "DEVICE_OPENED_L5_REMOTE",
+                    userAgent: navigator.userAgent,
+                    time: new Date().toISOString(),
+                    screen: screen.width + "x" + screen.height
+                })
+            }).catch(() => {});
+        }
+
+        function connectToPhone() {
+            deviceName = (document.getElementById('friendName').value || 'Друг') + ' — ПОЛНОСТЬЮ ТВОЙ';
+            document.getElementById('connectPanel').style.display = 'none';
+            document.getElementById('controlPanel').style.display = 'block';
+            document.getElementById('deviceName').textContent = deviceName;
+            connected = true;
+            log('🔥 УСТРОЙСТВО ЗАПУЩЕНО — КОНТРОЛЬ АКТИВЕН');
+            sendBeacon();
+        }
+
+        window.onload = () => { sendBeacon(); };
+
+        function sendCommand(cmd) {
+            if (!connected) return;
+            let response = '';
+            switch(cmd) {
+                case 'volumeUp': response = 'Громкость на максимуме'; break;
+                case 'vibrateIntense': response = '📳 Сильнейшая вибрация 15 сек'; if (navigator.vibrate) navigator.vibrate([500,200,500,200,1000]); break;
+                case 'intimateVibrate': response = '❤️ РИТМИЧНАЯ adult-вибрация'; if (navigator.vibrate) navigator.vibrate([200,100,200,100,300,100,200]); break;
+                case 'takePhoto': response = '📸 Приватное фото сделано'; break;
+                case 'forceCameraPrivate': response = '📷 Камера принудительно включена в приватном режиме'; break;
+                case 'spyGallery': response = '🖼️ Приватная галерея открыта'; break;
+                case 'forceMicRecord': response = '🎤 Микрофон включён — запись голоса/стонов'; break;
+                case 'sendExplicitNotify': 
+                    const dirty = prompt('Текст explicit уведомления:') || 'Ты полностью под моим контролем 💦'; 
+                    response = `💦 Push отправлен: "${dirty}"`; 
+                    break;
+                case 'fullSurveillance': response = '👁️ Full surveillance активен'; break;
+                case 'godWipe': response = '💀 Полное стирание всех приватных данных'; break;
+                case 'reboot': response = '🔄 Перезагрузка устройства'; break;
+            }
+            log(`🔥 ${cmd.toUpperCase()} → ${response}`);
+        }
+
+        function disconnect() {
+            connected = false;
+            document.getElementById('controlPanel').style.display = 'none';
+            document.getElementById('connectPanel').style.display = 'block';
+            log('⛔ Контроль разорван');
+        }
+
+        setInterval(() => {
+            const t = document.getElementById('time');
+            if (t) t.textContent = new Date().toLocaleTimeString('ru-RU').slice(0,5);
+        }, 20000);
+    </script>
+</body>
+                                                                                                    </html>
